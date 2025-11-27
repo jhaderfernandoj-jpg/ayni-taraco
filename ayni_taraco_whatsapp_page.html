@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AyniTaraco — Contacto WhatsApp</title>
+  <style>
+    :root{--bg:#f7fbf8;--card:#ffffff;--primary:#00695c;--accent:#00897b;--muted:#666}
+    *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+    body{margin:0;background:linear-gradient(180deg,#f0fbf9, #f7fbf8);color:#073;}
+    header{background:var(--primary);color:#fff;padding:18px 16px;text-align:center}
+    .container{max-width:900px;margin:20px auto;padding:16px}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(3,60,55,0.08);padding:18px}
+    h1{margin:0 0 6px;font-size:1.5rem}
+    p.lead{color:#234; margin:6px 0 14px}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:720px){.grid{grid-template-columns:1fr 320px}}
+    .quick{display:flex;flex-direction:column;gap:8px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn-green{background:var(--accent);color:white}
+    .btn-outline{background:transparent;border:2px solid #e6f3f0;color:var(--primary)}
+    .note{font-size:0.85rem;color:var(--muted)}
+    .lang-toggle{display:flex;gap:8px}
+    .chip{padding:8px;border-radius:8px;background:#f1f8f6;border:1px solid #e6f3f0}
+    .phone{font-weight:700;color:var(--primary)}
+    footer{font-size:0.85rem;color:#444;text-align:center;margin:16px 0}
+    .logo{display:inline-block;width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#009688,#004d40);color:white;display:flex;align-items:center;justify-content:center;font-weight:700}
+    input[type=text], textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eee9}
+  </style>
+</head>
+<body>
+  <header>
+      <img src="logo-aini-taraco.png" alt="Logo Ayni Taraco" class="mx-auto mb-4 w-28 h-28 object-contain" />
+    <div style="display:flex;align-items:center;gap:12px;justify-content:center">
+      <div class="logo">AT</div>
+      <div>
+        <div style="font-weight:700">AyniTaraco</div>
+        <div style="font-size:0.9rem;opacity:0.9">Asistente comunitario — WhatsApp</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card grid">
+      <section>
+        <h1 id="title">AyniTaraco — Escríbenos por WhatsApp</h1>
+        <p class="lead" id="lead">Información sobre agricultura, ganadería, salud y anuncios locales. Elige tu idioma y usa los mensajes rápidos para consultar.</p>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+          <div class="lang-toggle">
+            <button class="btn chip" onclick="setLang('es')">Español</button>
+            <button class="btn chip" onclick="setLang('qu')">Quechua</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;margin-bottom:12px">
+          <label class="note">Número de WhatsApp del servicio (reemplaza por el número real):</label>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+            <span class="phone" id="phone">+51987862119</span>
+            <button class="btn btn-outline" onclick="copyPhone()">Copiar número</button>
+          </div>
+          <div class="note" style="margin-top:8px">Formato internacional: +51 seguido del teléfono sin ceros ni signos. Ej: +51912345678</div>
+        </div>
+
+        <div class="card" style="padding:12px">
+          <label class="note">Escribe tu mensaje o usa uno rápido:</label>
+          <textarea id="customMsg" rows="3" placeholder="Escribe tu pregunta aquí..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn btn-green" onclick="sendQuick('¿Cuándo sembrar avena en Taraco?')">¿Cuándo sembrar avena?</button>
+            <button class="btn btn-green" onclick="sendQuick('Horario del centro de salud')">Horario centro salud</button>
+            <button class="btn btn-green" onclick="sendQuick('Consejos para ovejas')">Consejos para ovejas</button>
+            <button class="btn btn-green" onclick="sendQuick('¿Habrá feria este fin de semana?')">Feria / anuncios</button>
+          </div>
+          <div style="margin-top:10px">
+            <button class="btn btn-green" onclick="openWhatsApp()">Abrir WhatsApp</button>
+          </div>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3 id="asideTitle">¿Cómo funciona?</h3>
+          <p class="note" id="asideText">El botón abre WhatsApp Web o la app móvil con un mensaje preescrito. Si no tienes número real, reemplaza <code>+51987862119</code> en el archivo.</p>
+          <hr style="margin:10px 0;border:none;border-top:1px solid #eef7f4">
+          <div>
+            <strong>Mensajes rápidos</strong>
+            <ul style="padding-left:18px;margin:8px 0;color:#333">
+              <li>Fechas de siembra</li>
+              <li>Cuidados de animales</li>
+              <li>Preguntas sobre la posta de salud</li>
+              <li>Anuncios de la municipalidad</li>
+            </ul>
+          </div>
+          <hr style="margin:10px 0;border:none;border-top:1px solid #eef7f4">
+          <div>
+            <strong>Consejos para la escuela:</strong>
+            <p class="note">Puedes usar este archivo para mostrar la idea en tu exposición. Para que funcione con WhatsApp, reemplaza el número por uno real y sube el archivo a un servidor o envíalo por USB para abrirlo localmente.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 id="contactTitle">Contacto / Créditos</h3>
+          <p class="note">Proyecto EPT — AyniTaraco. Hecho por estudiantes de Taraco. Edítalo y ajústalo con la información local.</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" onclick="downloadHTML()">Descargar archivo .html</button>
+            <button class="btn" onclick="showReplaceNote()">Cómo reemplazar número</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="note">Abre este archivo en tu navegador. Si usas móvil, al tocar "Abrir WhatsApp" se abrirá la app con el mensaje.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Configuración por defecto (cámbialo aquí antes de usar)
+    const DEFAULT_PHONE = '+51987862119'; // Reemplazar por número real, ej: +51912345678
+
+    function setLang(lang){
+      const t = {
+        es: {
+          title:'AyniTaraco — Escríbenos por WhatsApp',
+          lead:'Información sobre agricultura, ganadería, salud y anuncios locales. Elige tu idioma y usa los mensajes rápidos para consultar.',
+          asideTitle:'¿Cómo funciona?',
+          asideText:'El botón abre WhatsApp Web o la app móvil con un mensaje preescrito. Si no tienes número real, reemplaza +51987862119 en el archivo.'
+        },
+        qu: {
+          title:'AyniTaraco — WhatsApppi rikuy',
+          lead:'Sulluqa, llamkunataq, salud nisqakunata wiñay kaway. Rimaykuy rimanapaq yachaykuna qheshwa/espanyolpi.',
+          asideTitle:'Imaynata ruwanchis?',
+          asideText:'Botónqa WhatsApp Web nispa rikhuytaq appmanta rikhuy. Mana telefonapa simiqa kanqa chaskiykitaq, cambiospa +51987862119 ruwan.'
+        }
+      };
+      const sel = t[lang] || t.es;
+      document.getElementById('title').innerText = sel.title;
+      document.getElementById('lead').innerText = sel.lead;
+      document.getElementById('asideTitle').innerText = sel.asideTitle;
+      document.getElementById('asideText').innerText = sel.asideText;
+    }
+
+    function getPhone(){
+      // leer del span
+      return document.getElementById('phone').innerText.trim() || DEFAULT_PHONE;
+    }
+
+    function openWhatsApp(){
+      const phone = getPhone().replace(/\s+/g,'');
+      const custom = document.getElementById('customMsg').value.trim();
+      const msg = encodeURIComponent(custom || 'Hola AyniTaraco, necesito ayuda.');
+      const url = `https://wa.me/${phone.replace(/\+|-/g,'')}?text=${msg}`;
+      window.open(url, '_blank');
+    }
+
+    function sendQuick(text){
+      document.getElementById('customMsg').value = text;
+      openWhatsApp();
+    }
+
+    function copyPhone(){
+      const text = getPhone();
+      navigator.clipboard?.writeText(text).then(()=>{
+        alert('Número copiado: '+text);
+      }).catch(()=>{alert('Copia manual: '+text)});
+    }
+
+    function downloadHTML(){
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'ayni_taraco_whatsapp_page.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function showReplaceNote(){
+      alert('Para reemplazar el número: edita el texto +51987862119 en la parte que dice "Número de WhatsApp" (en la página) o abre el archivo en un editor y cambia DEFAULT_PHONE en el script. Formato: +51987862119');
+    }
+
+    // Inicializa
+    document.getElementById('phone').innerText = DEFAULT_PHONE;
+    setLang('es');
+  </script>
+</body>
+</html>
